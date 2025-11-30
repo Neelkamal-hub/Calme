@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calme – Mental Health & Crisis Support Directory</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f9ff;
+      color: #1a2733;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: #ffffffdd;
+      backdrop-filter: blur(8px);
+      padding: 18px 0;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 700;
+      color: #206a9e;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    /* Quote area */
+    .quote-box {
+      text-align: center;
+      margin: 25px 0;
+      font-size: 20px;
+      color: #2b4d6b;
+      font-weight: 500;
+      min-height: 40px;
+      opacity: 0;
+      transition: opacity 1.8s ease-in-out;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+    }
+
+    .switch-btns {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .switch-btns button {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 10px;
+      background: #dbe9f8;
+      color: #206a9e;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .switch-btns button.active {
+      background: #206a9e;
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 24px;
+    }
+    .tile {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .tile:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 26px rgba(0,0,0,0.12);
+    }
+    .tile h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #184e74;
+    }
+    .tile p {
+      margin: 6px 0;
+      font-size: 15px;
+      color: #2c3e50;
+    }
+
+    .btns {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-call, .btn-web {
+      padding: 8px 14px;
+      border-radius: 9px;
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-call { background: #28a085; }
+    .btn-web  { background: #206a9e; }
+    .btn-call:hover, .btn-web:hover {
+      transform: scale(1.05);
+    }
+
+    .info-section {
+      background: #ffffff;
+      padding: 22px 18px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+      margin-top: 40px;
+    }
+    .info-section h2 {
+      margin-top: 0;
+      color: #184e74;
+    }
+
+    footer {
+      text-align: center;
+      margin: 40px 0 20px;
+      font-size: 14px;
+      color: #5a6b7a;
+    }
+  </style>
+</head>
+<body>
+
+<header>Calme</header>
+
+<!-- QUOTE SECTION -->
+<div class="quote-box" id="quoteBox"></div>
+
+<div class="container">
+
+  <div class="switch-btns">
+    <button class="active" onclick="show('india')">India Help Lines</button>
+    <button onclick="show('global')">International Support</button>
+  </div>
+
+  <!-- INDIA SECTION -->
+  <div id="india" class="section">
+    <div class="grid">
+
+      <div class="tile">
+        <h3>Tele-MANAS (Govt of India)</h3>
+        <p>Free nationwide mental-health counselling (24×7)</p>
+        <p><strong>Call:</strong> 14416 | 1800-891-4416</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:14416">Call</a>
+          <a class="btn-web" href="https://telemanas.mohfw.gov.in/" target="_blank">Website</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>KIRAN Helpline</h3>
+        <p>Govt mental-health rehabilitation support</p>
+        <p><strong>Call:</strong> 1800-599-0019</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:18005990019">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>Vandrevala Foundation</h3>
+        <p>24×7 crisis counselling and emotional support</p>
+        <p><strong>Call/WhatsApp:</strong> +91-9999-666-555</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:+919999666555">Call</a>
+          <a class="btn-web" href="https://www.vandrevalafoundation.com/" target="_blank">Website</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>AASRA</h3>
+        <p>Suicide prevention & emotional support</p>
+        <p><strong>Call:</strong> +91-9820466726</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:+919820466726">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>iCALL (TISS)</h3>
+        <p>Phone & email emotional counselling</p>
+        <p><strong>Call:</strong> +91-22-25521111 | +91-9152987821</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:02225521111">Call</a>
+          <a class="btn-call" href="tel:+919152987821">Alt Call</a>
+          <a class="btn-web" href="https://icallhelpline.org/" target="_blank">Website</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>Fortis Stress Helpline</h3>
+        <p>24×7 mental-health support</p>
+        <p><strong>Call:</strong> +91-8376804102</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:+918376804102">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>One Life</h3>
+        <p>Suicide prevention (national)</p>
+        <p><strong>Call:</strong> 78930-78930</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:7893078930">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>Jeevan Aastha</h3>
+        <p>Counselling & emotional support</p>
+        <p><strong>Call:</strong> 1800-233-3330</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:18002333330">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>National De-Addiction Helpline</h3>
+        <p>Support for addiction, mental health</p>
+        <p><strong>Call:</strong> 1800-11-0031</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:1800110031">Call</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>Women’s Helpline</h3>
+        <p>National helpline for women safety</p>
+        <p><strong>Call:</strong> 181</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:181">Call</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- GLOBAL SECTION -->
+  <div id="global" class="section" style="display:none;">
+    <div class="grid">
+
+      <div class="tile">
+        <h3>Befrienders Worldwide</h3>
+        <p>Global emotional support helpline directory</p>
+        <div class="btns">
+          <a class="btn-web" href="https://www.befrienders.org/" target="_blank">Visit</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>International Suicide Hotline Directory</h3>
+        <p>Global crisis hotline list</p>
+        <div class="btns">
+          <a class="btn-web" href="https://www.opencounseling.com/suicide-hotlines" target="_blank">Open</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>USA – 988 Lifeline</h3>
+        <p>24×7 suicide & crisis support</p>
+        <p><strong>Call/Text:</strong> 988</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:988">Call</a>
+          <a class="btn-web" href="https://988lifeline.org/" target="_blank">Website</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>UK/Ireland – Samaritans</h3>
+        <p>Crisis & emotional support</p>
+        <p><strong>Freephone:</strong> 116 123</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:116123">Call</a>
+          <a class="btn-web" href="https://www.samaritans.org/" target="_blank">Website</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <h3>Australia – Lifeline</h3>
+        <p>Domestic crisis support & prevention</p>
+        <p><strong>Call:</strong> 13 11 14</p>
+        <div class="btns">
+          <a class="btn-call" href="tel:131114">Call</a>
+          <a class="btn-web" href="https://www.lifeline.org.au/" target="_blank">Website</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="info-section">
+    <h2>About Calme</h2>
+    <p>
+      Calme is a gentle, non-judgmental space built to help you find trusted mental-health
+      and emotional-support helplines quickly.  
+      You deserve care, support and peace — and you are not alone.
+    </p>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="info-section">
+    <h2>Disclaimer</h2>
+    <p>
+      Calme does not provide medical or emergency services.  
+      If you or someone is in immediate danger, please contact your local emergency number
+      or go to the nearest hospital.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  Made with love and care for you ❤️  
+</footer>
+
+<script>
+  /* Smooth section switch */
+  function show(sec) {
+    document.getElementById('india').style.display = (sec === 'india' ? 'block' : 'none');
+    document.getElementById('global').style.display = (sec === 'global' ? 'block' : 'none');
+    document.querySelectorAll('.switch-btns button').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  /* Quotes */
+  const quotes = [
+    "You are important.",
+    "You matter more than you realise.",
+    "Your feelings are valid.",
+    "It’s okay to ask for help.",
+    "You deserve peace.",
+    "One step at a time is enough.",
+    "Your story is still unfolding.",
+    "You are stronger than you think.",
+    "It’s okay to rest.",
+    "You are not alone.",
+    "You are worthy of love and care.",
+    "Better days are coming.",
+    "Your existence makes this world better.",
+    "Healing takes time — and that’s okay.",
+    "You are doing your best, and that matters."
+  ];
+
+  let index = 0;
+  const quoteBox = document.getElementById("quoteBox");
+
+  function changeQuote() {
+    quoteBox.style.opacity = 0;
+    setTimeout(() => {
+      quoteBox.textContent = quotes[index];
+      quoteBox.style.opacity = 1;
+      index = (index + 1) % quotes.length;
+    }, 1000);
+  }
+
+  changeQuote();
+  setInterval(changeQuote, 5000);
+</script>
+
+</body>
+</html>
